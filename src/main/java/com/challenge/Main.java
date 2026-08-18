@@ -1,5 +1,7 @@
 package com.challenge;
 
+
+
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -10,7 +12,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== Proyecto Java básico ===");
 
-        int[] numbers = {2, 5, 8, 11, 17, 20};
+        int[] numbers = { 2, 5, 8, 11, 17, 20 };
         System.out.println("Suma del arreglo: " + sumArray(numbers));
         System.out.println("Factorial de 5: " + factorial(5));
         System.out.println("Fibonacci(10): " + fibonacci(10));
@@ -18,6 +20,8 @@ public class Main {
         System.out.println("Arreglo ordenado: " + Arrays.toString(bubbleSort(numbers.clone())));
         twoSum();
         System.out.println("¿Está balanceado \"())(\"? " + isBalanced("())("));
+        System.out.println("\n=== LRU Cache ===");
+        LRU();
     }
 
     public static int sumArray(int[] numbers) {
@@ -83,85 +87,107 @@ public class Main {
         return sorted;
     }
 
-    public static void twoSum(){
+    public static void twoSum() {
 
-      int[] nums = {2, 7, 11, 15};
-      int target = 9;
+        int[] nums = { 2, 7, 11, 15 };
+        int target = 9;
 
-      Map<Integer, Integer> maphash = new HashMap<>();
-      for( int i=0; i<nums.length; i++) {
-        int lessValue= target - nums[i];
-        if (maphash.containsKey(lessValue)) {
-          System.out.println("Índices: " + maphash.get(lessValue) + "," + i);
-          break;
-        }else {
-        maphash.put( nums[i],i);
-        }
-      }
-
-    }
-/*2. Paréntesis balanceados (Stack)
-Problema: Dado un string que contiene solo (, ), {, }, [, ],
- determina si está balanceado (cada apertura tiene su cierre correspondiente en el
-  orden correcto).
-Ejemplo:
-
-Input: "{[()]}"  -> Output: True
-Input: "{[(])}"  -> Output: False
-Input: "((("     -> Output: False */
-public static boolean isBalanced(String s ){
-    String aperturas = "({[";
-    String cierres = ")}]";
-    boolean isBalanced = true;
-    HashMap<Character, Character> map = new HashMap<>();
-    map.put('(', ')');
-    map.put('{', '}');
-    map.put('[', ']');
-    char[] stack = s.toCharArray();
-    if(stack.length == 0){
-        return true;
-    }
-    ArrayDeque<Character> tempStak = new ArrayDeque<>();
-    for(int i=0; i<stack.length; i++){
-        char temp = stack[i];
-        if( aperturas.contains(temp+"") ){
-            tempStak.push(temp);
-        }else
-        if( cierres.contains(temp+"") ){
-           if(!tempStak.isEmpty() && Objects.equals( map.get(tempStak.getFirst()), temp)){
-                isBalanced = true;
-                tempStak.pop();
-           }else{
-                isBalanced = false;
+        Map<Integer, Integer> maphash = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int lessValue = target - nums[i];
+            if (maphash.containsKey(lessValue)) {
+                System.out.println("Índices: " + maphash.get(lessValue) + "," + i);
                 break;
-           }
+            } else {
+                maphash.put(nums[i], i);
+            }
         }
-    }
-    /*  System.out.println("Aperturas: " + aperturaTemp);
-    System.out.println("Cierres: " + closureTemp);
-    if((aperturaTemp.size() != closureTemp.size()) || (aperturaTemp.isEmpty() && closureTemp.isEmpty()) ){
-        return false;
-    }
-    while(!aperturaTemp.isEmpty() && !closureTemp.isEmpty()){
-        char open = aperturaTemp.getFirst();
-        System.out.println("open to search: " + open);
-        char complement = map.get(open);
-        System.out.println("complement: " + complement);
-        char closure = closureTemp.get(0);
-        System.out.println("closure: " + closure);
-        if((closure == complement) ){
-            System.out.println("Respuesta Apertura: " + open + " Cierre: " + closureTemp.get(0) );
-            isBalanced = true; 
 
-        }else{
-            isBalanced = false;
-            break;
-        }
-        closureTemp.remove(0);
-        aperturaTemp.removeFirst();
     }
-    */
-   
-    return isBalanced;
-}
+
+    /*
+     * 2. Paréntesis balanceados (Stack)
+     * Problema: Dado un string que contiene solo (, ), {, }, [, ],
+     * determina si está balanceado (cada apertura tiene su cierre correspondiente
+     * en el
+     * orden correcto).
+     * Ejemplo:
+     * 
+     * Input: "{[()]}" -> Output: True
+     * Input: "{[(])}" -> Output: False
+     * Input: "(((" -> Output: False
+     */
+    public static boolean isBalanced(String s) {
+        String aperturas = "({[";
+        String cierres = ")}]";
+        boolean isBalanced = true;
+        HashMap<Character, Character> map = new HashMap<>();
+        map.put('(', ')');
+        map.put('{', '}');
+        map.put('[', ']');
+        char[] stack = s.toCharArray();
+        if (stack.length == 0) {
+            return true;
+        }
+        ArrayDeque<Character> tempStak = new ArrayDeque<>();
+        for (int i = 0; i < stack.length; i++) {
+            char temp = stack[i];
+            if (aperturas.contains(temp + "")) {
+                tempStak.push(temp);
+            } else if (cierres.contains(temp + "")) {
+                if (!tempStak.isEmpty() && Objects.equals(map.get(tempStak.getFirst()), temp)) {
+                    isBalanced = true;
+                    tempStak.pop();
+                } else {
+                    isBalanced = false;
+                    break;
+                }
+            }
+        }
+        /*
+         * System.out.println("Aperturas: " + aperturaTemp);
+         * System.out.println("Cierres: " + closureTemp);
+         * if((aperturaTemp.size() != closureTemp.size()) || (aperturaTemp.isEmpty() &&
+         * closureTemp.isEmpty()) ){
+         * return false;
+         * }
+         * while(!aperturaTemp.isEmpty() && !closureTemp.isEmpty()){
+         * char open = aperturaTemp.getFirst();
+         * System.out.println("open to search: " + open);
+         * char complement = map.get(open);
+         * System.out.println("complement: " + complement);
+         * char closure = closureTemp.get(0);
+         * System.out.println("closure: " + closure);
+         * if((closure == complement) ){
+         * System.out.println("Respuesta Apertura: " + open + " Cierre: " +
+         * closureTemp.get(0) );
+         * isBalanced = true;
+         * 
+         * }else{
+         * isBalanced = false;
+         * break;
+         * }
+         * closureTemp.remove(0);
+         * aperturaTemp.removeFirst();
+         * }
+         */
+
+        return tempStak.isEmpty() && isBalanced;
+    }
+
+    public static void LRU() {
+        int capacity = 2;
+        LRUCache cache = new LRUCache(capacity);
+
+        cache.put(1, 1);
+        cache.put(2, 2);
+        System.out.println("get(1): 1" + cache.get(1));
+        cache.put(3, 3);
+        System.out.println("get(2): -1" + cache.get(2));
+        cache.put(4, 4);
+        System.out.println("get(1): -1 " + cache.get(1));
+        System.out.println("get(3): 3" + cache.get(3));
+        System.out.println("get(4): 4" + cache.get(4));
+    }
+
 }
